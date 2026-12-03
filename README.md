@@ -3,7 +3,7 @@
 A product website and an 8-page A4 export brochure for **Crosspaulin™**, a cross-laminated multilayer tarpaulin (a product of PANKAJ®). The publisher is **Grace Ferro Exports Pvt Ltd**, the product's distributor and exporter.
 Both are static HTML/CSS. The brochure is printed to PDF with headless Chrome.
 
-**Website:** `index.html` (home page) and `brochure/` (the brochure page, with a PDF download). Open `index.html` in a browser to preview.
+**Website:** `index.html` (home page), `brochure/` (the brochure page, with a PDF download) and `privacy/` (the privacy policy). Open `index.html` in a browser to preview.
 **PDF:** `output/crosspaulin-export-brochure.pdf`
 
 ## Layout
@@ -11,6 +11,7 @@ Both are static HTML/CSS. The brochure is printed to PDF with headless Chrome.
 | Path | What it is |
 |---|---|
 | `index.html`, `site.css` | Website home page. Shares fonts, images and SVGs with the brochure via `brochure/assets/` |
+| `privacy/index.html` | Website privacy policy. Uses `site.css`. If the site adds a form, analytics or cookies, or moves host, update this page and its date |
 | `brochure/index.html`, `brochure/styles.css` | Brochure source and the website's brochure page, one `<section class="page">` per A4 page. The site bar at the top is screen-only |
 | `brochure/assets/` | Images, logos, fonts and generated SVGs used by the brochure |
 | `brochure/tools/` | `build.py` (sizes table + SVG inlining, for both pages), `render.sh` (PDF + page PNGs for any brochure folder), `package-site.sh` (assembles the public website in `_site/`), `gen_image.py` (Gemini images) |
@@ -100,3 +101,10 @@ brochure/tools/render.sh micropaulin micropaulin-multilayer-tarpaulin-brochure.p
 - **`docs/micropaulin/price-list-internal.png` is internal.** No price, rate or ₹ may appear in `micropaulin/`; CI fails if one does.
 - MOQ, lead time and roll dimensions are unknown and are not printed; see `kb/micropaulin-open-questions.md`. Every claim is listed in `micropaulin/sources.md`. Design notes are in `kb/micropaulin-brand.md`.
 - The Micropaulin brochure is not part of the crosspaulin.com website or `package-site.sh`.
+
+## Ponni rice price list
+
+Two 1-page A4 price lists in `nonbasmatirice/`, sharing `styles.css`: `index.html` (five Ponni varieties) and `rawrice.html` (Raw Sona Masoori and white raw rice). Grace Ferro is the supplier.
+
+- Printed prices are the mill's price + ₹1/kg (owner's rule, 2026-11-27). `nonbasmatirice/supplierprice.jpeg` and `rawrice.jpeg` are the mill's internal cost sheets: never publish them, and never name the mill in the price lists.
+- Render with Chrome to `output/ponni-rice-price-list.pdf` and `output/raw-rice-price-list.pdf` (there is no `tools/build.py`, so `render.sh` does not apply). Sources are in `nonbasmatirice/sources.md`.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social card</title>
+<!-- Renders one post or reel scene at one platform size.
+     card.html?post=01-standards&format=square
+     card.html?reel=reel-01-why-crosspaulin&scene=0&format=story
+     Formats: square 1080×1080, portrait 1080×1350, story 1080×1920, landscape 1200×675. -->
+<style>
+@font-face { font-family: Montserrat; font-weight: 700; src: url(../brochure/assets/fonts/montserrat-700.woff2) format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 800; src: url(../brochure/assets/fonts/montserrat-800.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; src: url(../brochure/assets/fonts/inter-500.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../brochure/assets/fonts/inter-600.woff2) format("woff2"); }
+
+:root { --blue: #234997; --blue-dark: #162F66; --orange: #DE8225; --ink: #111827; --muted: #4B5563; --tint: #F3F6FC; --u: 1px; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: #fff; }
+body { font-family: Inter, sans-serif; color: var(--ink); }
+
+.card { width: var(--w); height: var(--h); display: flex; flex-direction: column; }
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.media { flex: 1 1 0; min-height: calc(var(--u) * 260); position: relative; overflow: hidden; }
+.text { flex: none; padding: calc(var(--u) * 56) calc(var(--u) * 64) calc(var(--u) * 48); }
+
+.media > img.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media.diagram { background: var(--tint); display: flex; align-items: center; justify-content: center; padding: calc(var(--u) * 40); }
+.media.diagram img { max-width: 100%; max-height: 100%; }
+.media.grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 8); background: #fff; }
+.tile { position: relative; overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile span { position: absolute; left: calc(var(--u) * 16); bottom: calc(var(--u) * 16); background: rgba(22,47,102,.9); color: #fff;
+  font: 700 calc(var(--u) * 30) / 1.15 Montserrat, sans-serif; padding: calc(var(--u) * 10) calc(var(--u) * 16); border-radius: calc(var(--u) * 8); }
+.tile span small { display: block; font: 600 calc(var(--u) * 20) / 1.2 Inter, sans-serif; color: #FFD7AE; }
+
+.media.stat { background: var(--blue) linear-gradient(-55deg, rgba(255,255,255,.04) 25%, transparent 25% 50%, rgba(255,255,255,.04) 50% 75%, transparent 75%) 0 0 / calc(var(--u) * 140) calc(var(--u) * 140);
+  color: #fff; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 56) calc(var(--u) * 64); }
+.media.stat.has-photo { background: none; }
+.media.stat.has-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(22,47,102,.86); }
+.media.stat > img.photo { position: absolute; inset: 0; z-index: 0; }
+.stat-body { position: relative; z-index: 2; }
+.stat-body .kicker { color: #FFB56B; }
+.stat-value { font: 800 calc(var(--u) * 190) / 1 Montserrat, sans-serif; letter-spacing: -.03em; }
+.stat-label { font: 600 calc(var(--u) * 40) / 1.25 Inter, sans-serif; margin-top: calc(var(--u) * 16); max-width: 22ch; }
+.stat-note { display: inline-block; margin-top: calc(var(--u) * 28); background: var(--orange); color: #fff; font: 700 calc(var(--u) * 28) / 1 Montserrat, sans-serif;
+  padding: calc(var(--u) * 14) calc(var(--u) * 20); border-radius: calc(var(--u) * 8); }
+
+.kicker { font: 700 calc(var(--u) * 26) / 1.2 Montserrat, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: calc(var(--u) * 16); }
+h1 { font: 800 calc(var(--u) * 66) / 1.08 Montserrat, sans-serif; letter-spacing: -.015em; color: var(--blue); }
+.sub { font: 500 calc(var(--u) * 32) / 1.4 Inter, sans-serif; color: var(--muted); margin-top: calc(var(--u) * 18); }
+ul { list-style: none; padding: 0; margin-top: calc(var(--u) * 22); display: grid; gap: calc(var(--u) * 10); }
+li { font: 600 calc(var(--u) * 30) / 1.3 Inter, sans-serif; padding-left: calc(var(--u) * 48); position: relative; }
+li::before { content: "✓"; position: absolute; left: 0; top: calc(var(--u) * -2); width: calc(var(--u) * 36); height: calc(var(--u) * 36); border-radius: 50%;
+  background: var(--orange); color: #fff; font: 800 calc(var(--u) * 22) / calc(var(--u) * 36) Montserrat, sans-serif; text-align: center; }
+.cta { display: inline-block; margin-top: calc(var(--u) * 26); background: var(--blue); color: #fff; font: 700 calc(var(--u) * 28) / 1.2 Montserrat, sans-serif;
+  padding: calc(var(--u) * 16) calc(var(--u) * 24); border-radius: calc(var(--u) * 10); }
+
+.foot { flex: none; height: calc(var(--u) * 104); background: var(--blue-dark); color: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 calc(var(--u) * 40); gap: calc(var(--u) * 20); }
+.foot .chip { background: #fff; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 14); height: calc(var(--u) * 72); display: flex; align-items: center; }
+.foot .chip img { height: 100%; }
+.foot .url { font: 700 calc(var(--u) * 28) / 1 Montserrat, sans-serif; letter-spacing: .02em; }
+
+/* Text-only scene on brand blue */
+.card.blue .main { background: var(--blue); justify-content: center; }
+.card.blue .text { padding: calc(var(--u) * 80) calc(var(--u) * 72); }
+.card.blue h1 { color: #fff; font-size: calc(var(--u) * 92); }
+.card.blue .sub { color: #C9D6F2; font-size: calc(var(--u) * 40); }
+.card.blue .cta { background: var(--orange); font-size: calc(var(--u) * 40); }
+
+/* Story: more room, bigger type */
+.story h1 { font-size: calc(var(--u) * 80); }
+.story .text { padding: calc(var(--u) * 72) calc(var(--u) * 72) calc(var(--u) * 96); }
+.story .foot { height: calc(var(--u) * 140); }
+.story .foot .chip { height: calc(var(--u) * 92); }
+
+/* Landscape: media left, text right */
+.landscape .main { flex-direction: row; }
+.landscape .media { flex: 1 1 50%; min-height: 0; }
+.landscape .text { flex: 1 1 50%; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 48) calc(var(--u) * 56); }
+.landscape h1 { font-size: calc(var(--u) * 58); }
+.landscape .stat-value { font-size: calc(var(--u) * 150); white-space: nowrap; }
+</style>
+<script src="posts.js"></script>
+</head>
+<body>
+<script>
+(() => {
+  const FORMATS = { square: [1080, 1080, 1], portrait: [1080, 1350, 1], story: [1080, 1920, 1], landscape: [1200, 675, 0.8] };
+  const q = new URLSearchParams(location.search);
+  const format = FORMATS[q.get('format')] ? q.get('format') : 'square';
+  const [w, h, u] = FORMATS[format];
+  const root = document.documentElement.style;
+  root.setProperty('--w', w + 'px'); root.setProperty('--h', h + 'px'); root.setProperty('--u', u + 'px');
+
+  let spec;
+  if (q.get('reel')) {
+    const reel = SOCIAL.reels.find(r => r.id === q.get('reel'));
+    spec = reel && reel.scenes[+q.get('scene') || 0];
+  } else {
+    const post = SOCIAL.posts.find(p => p.id === q.get('post')) || SOCIAL.posts[0];
+    spec = post.card;
+  }
+  if (!spec) { document.body.textContent = 'Unknown post or scene'; return; }
+
+  const A = '../brochure/assets/';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let media = '';
+  if (spec.stat) {
+    media = `<div class="media stat${spec.photo ? ' has-photo' : ''}">${spec.photo ? `<img class="photo" src="${A}${spec.photo}" alt="">` : ''}
+      <div class="stat-body">${spec.kicker && !spec.headline ? `<div class="kicker">${esc(spec.kicker)}</div>` : ''}<div class="stat-value">${esc(spec.stat.value)}</div><div class="stat-label">${esc(spec.stat.label)}</div>
+      ${spec.stat.note ? `<div class="stat-note">${esc(spec.stat.note)}</div>` : ''}</div></div>`;
+  } else if (spec.grid) {
+    media = `<div class="media grid">${spec.grid.map(t => `<div class="tile"><img src="${A}${t.img}" alt=""><span>${esc(t.label)}${t.tag ? `<small>${esc(t.tag)}</small>` : ''}</span></div>`).join('')}</div>`;
+  } else if (spec.diagram) {
+    media = `<div class="media diagram"><img src="${A}${spec.diagram}" alt=""></div>`;
+  } else if (spec.photo) {
+    media = `<div class="media"><img class="photo" src="${A}${spec.photo}" alt=""></div>`;
+  }
+
+  const text = `<div class="text">
+    ${spec.kicker ? `<div class="kicker">${esc(spec.kicker)}</div>` : ''}
+    ${spec.headline ? `<h1>${esc(spec.headline)}</h1>` : ''}
+    ${spec.sub ? `<p class="sub">${esc(spec.sub)}</p>` : ''}
+    ${spec.bullets ? `<ul>${spec.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    ${spec.cta ? `<div class="cta">${esc(spec.cta)}</div>` : ''}
+  </div>`;
+  // A stat with only a kicker shows the kicker inside the stat block, with no text block
+  const hasText = spec.headline || spec.sub || spec.bullets || spec.cta || (spec.kicker && !spec.stat);
+
+  document.body.innerHTML = `<div class="card ${format}${spec.theme === 'blue' ? ' blue' : ''}">
+    <div class="main">${media}${hasText ? text : ''}</div>
+    <div class="foot">
+      <span class="chip"><img src="${A}crosspaulin-logo.png" alt="Crosspaulin"></span>
+      <span class="url">www.crosspaulin.com</span>
+      <span class="chip"><img src="${A}gfe-logo.png" alt="Grace Ferro Exports"></span>
+    </div>
+  </div>`;
+})();
+</script>
+</body>
+</html>

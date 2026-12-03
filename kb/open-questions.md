@@ -19,6 +19,7 @@ updated: 2026-10-19
 | 9 | Enable Gemini billing to generate the queued scenes | AI images | [brochure-build.md](brochure-build.md) |
 | 10 | Fix the website `tel:` link (dials …678 instead of …378) | Website | [company.md](company.md) |
 | 11 | Target markets to highlight for tarpaulins specifically | Copy focus | — |
+| 12 | Confirm the privacy policy matches practice (no sale of data, who receives order data, retention) and have it legally reviewed | `privacy/index.html` | — |
 
 ## Resolved by the manufacturer's information sheet (S12, 2026-10-19)
 Tensile, elongation and tear basis; eyelet type and spacing; MOQ (24 MT); yellow and natural are standard colours; BIS licence under IS 14611:2024; the manufacturer is Malsons Polymers Ltd; custom sizes, colours and private labels are available.

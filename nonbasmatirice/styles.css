@@ -1,0 +1,73 @@
+/* Ponni rice price list. Fonts are shared with the Purity and Crosspaulin brochures. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(../purity/assets/fonts/barlow-condensed-600.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(../purity/assets/fonts/barlow-condensed-700.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(../purity/assets/fonts/barlow-condensed-800.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400; src: url(../brochure/assets/fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../brochure/assets/fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../brochure/assets/fonts/inter-700.woff2) format("woff2"); }
+
+/* Paddy green, husk gold and the cream of milled rice. */
+:root {
+  --ink: #1E3A2A;
+  --muted: #5A6B60;
+  --gold: #D9A932;
+  --cream: #F6F0E0;
+  --cream-deep: #ECE2C6;
+  --line: #DED8C6;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 400 10pt/1.5 Inter, sans-serif; color: var(--ink); background: #888; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.25); } }
+
+h1, h2 { font-family: "Barlow Condensed", sans-serif; margin: 0; color: var(--ink); }
+h2 { font-size: 30pt; font-weight: 800; line-height: 1; text-transform: uppercase; }
+p { margin: 0 0 3mm; }
+.label { font: 700 10.5pt/1 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 6mm 0 1mm; }
+
+/* header */
+.top { background: var(--cream); padding: 11mm 16mm 8mm; position: relative; }
+.grains { position: absolute; right: 8mm; top: 22mm; width: 84mm; color: var(--cream-deep); }
+.logo { background: #fff; display: inline-block; padding: 2mm 3mm; border-radius: 1.5mm; position: relative; }
+.logo img { height: 10mm; display: block; }
+.tag { position: absolute; right: 16mm; top: 15.5mm; font: 700 11pt/1 "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+h1 { font-size: 66pt; font-weight: 800; line-height: .95; text-transform: uppercase; margin-top: 5mm; position: relative; }
+.sub { font-size: 12pt; line-height: 1.45; margin: 4mm 0 0; max-width: 120mm; position: relative; }
+
+/* prices */
+.body { padding: 5mm 16mm 0; }
+.list-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
+.valid { background: var(--gold); border-radius: 1.5mm; padding: 1.5mm 3mm; font: 600 11pt/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.valid b { font-weight: 800; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); }
+.prices thead th { font: 700 10.5pt/1 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 0 2mm; border-bottom: 2px solid var(--ink); }
+.prices tbody th { font: 700 19pt/1 "Barlow Condensed", sans-serif; padding: 2mm 0; }
+.prices td { font-size: 11pt; color: var(--muted); width: 42mm; text-align: right; }
+.prices thead th:not(:first-child) { text-align: right; }
+.prices td strong { font: 800 26pt/1 "Barlow Condensed", sans-serif; color: var(--ink); }
+.terms { font-size: 9.2pt; }
+.terms th { width: 40mm; font-weight: 600; vertical-align: top; padding: 1.7mm 0; }
+.terms td { padding: 1.7mm 0; }
+
+/* contact */
+.contact { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; padding: 8mm 16mm 6mm; display: grid; grid-template-columns: 1fr 26mm; column-gap: 8mm; }
+.contact h2 { color: var(--gold); font-size: 26pt; margin-bottom: 1mm; }
+.contact .ask { font-size: 9pt; color: #D5DDD7; margin: 0 0 3mm; }
+.contact .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; font-size: 8.8pt; line-height: 1.4; }
+.contact .lines b { display: block; font: 700 10pt/1.2 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.contact .qr { text-align: center; font-size: 7.5pt; }
+.contact .qr img { width: 26mm; display: block; background: #fff; padding: 1.2mm; border-radius: 1mm; margin-bottom: 1mm; }
+.contact .legal { grid-column: 1 / -1; font-size: 7.3pt; line-height: 1.4; color: #B5C2B9; margin-top: 3.5mm; border-top: 1px solid #3B5546; padding-top: 2mm; }
+
+/* raw rice: two products, shown as cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+.card { background: var(--cream); border-top: 2mm solid var(--ink); border-radius: 0 0 2mm 2mm; padding: 6mm 7mm 6mm; }
+.card h3 { font: 700 22pt/1 "Barlow Condensed", sans-serif; margin: 0; }
+.card .kg { font: 600 14pt/1 "Barlow Condensed", sans-serif; color: var(--muted); margin-top: 6mm; }
+.card .kg strong { font: 800 58pt/.9 "Barlow Condensed", sans-serif; color: var(--ink); }
+.card .bag { font-size: 10pt; color: var(--muted); margin-top: 3mm; border-top: 1px solid var(--cream-deep); padding-top: 3mm; }

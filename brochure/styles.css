@@ -198,6 +198,7 @@ table { border-collapse: collapse; width: 100%; }
   .site-bar a { color: #fff; text-decoration: none; font-weight: 600; }
   .site-bar .back:hover { text-decoration: underline; }
   .site-bar .title { margin-left: auto; opacity: .8; }
+  .site-bar .privacy:hover { text-decoration: underline; }
   .site-bar .dl { background: var(--orange); border-radius: 6px; padding: 8px 14px; font-family: Montserrat, sans-serif; font-weight: 700; }
   .site-bar .dl:hover { background: #C46F1A; }
 }

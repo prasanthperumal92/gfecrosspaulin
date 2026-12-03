@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosspaulin Social Kit</title>
+<style>
+@font-face { font-family: Montserrat; font-weight: 800; src: url(../brochure/assets/fonts/montserrat-800.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400; src: url(../brochure/assets/fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../brochure/assets/fonts/inter-600.woff2) format("woff2"); }
+:root { --blue: #234997; --blue-dark: #162F66; --orange: #DE8225; --ink: #111827; --muted: #4B5563; --line: #E5E7EB; --tint: #F3F6FC; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: var(--ink); background: var(--tint); }
+header { background: var(--blue-dark); color: #fff; padding: 20px 16px; }
+header h1 { margin: 0; font: 800 24px/1.2 Montserrat, sans-serif; }
+header p { margin: 6px 0 0; color: #C9D6F2; font-size: 14px; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+nav a { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--blue); text-decoration: none; font-weight: 600; font-size: 13px; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+h2 { margin: 0 0 4px; font: 800 20px/1.2 Montserrat, sans-serif; color: var(--blue); }
+.id { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+h3 { font: 600 13px/1.2 Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--orange); margin: 20px 0 10px; }
+.media { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.media figure { margin: 0; }
+.media img, .media video { display: block; height: 220px; width: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); }
+.media figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.media figcaption a { color: var(--blue); font-weight: 600; }
+.missing { font-size: 13px; color: var(--muted); }
+.captions { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.cap { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; }
+.cap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+.cap-head b { font-size: 14px; }
+.count { font-size: 12px; color: var(--muted); }
+.count.over { color: #B91C1C; font-weight: 600; }
+textarea { width: 100%; min-height: 180px; flex: 1; font: 13px/1.45 Inter, system-ui, sans-serif; border: 1px solid var(--line); border-radius: 6px; padding: 8px; resize: vertical; color: var(--ink); background: #FCFCFD; }
+button { background: var(--blue); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+button.done { background: #15803D; }
+@media (max-width: 480px) { section { padding: 16px; } .media img, .media video { height: 160px; } .captions { grid-template-columns: 1fr; } }
+</style>
+<script src="posts.js"></script>
+</head>
+<body>
+<header>
+  <h1>Crosspaulin Social Kit</h1>
+  <p>Download an image or video, copy the caption for your platform, post. Edit <code>posts.js</code> and re-run <code>python3 social/tools/render.py</code> to change anything.</p>
+</header>
+<main>
+  <nav id="toc"></nav>
+  <div id="list"></div>
+</main>
+<script>
+(() => {
+  // Where each platform should get each file, and its caption length limit
+  const PLATFORMS = {
+    linkedin:  { name: 'LinkedIn', limit: 3000 },
+    facebook:  { name: 'Facebook', limit: 63206 },
+    instagram: { name: 'Instagram', limit: 2200 },
+    x:         { name: 'X (Twitter)', limit: 280, x: true },
+    whatsapp:  { name: 'WhatsApp / Status', limit: 700 },
+    youtube:   { name: 'YouTube Shorts', limit: 5000 }
+  };
+  const FORMAT_USE = {
+    square: '1080×1080 · all feeds',
+    portrait: '1080×1350 · Instagram & Facebook feed',
+    story: '1080×1920 · Stories, Status, Reels, Shorts',
+    landscape: '1200×675 · X, LinkedIn, Facebook'
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // X counts every link as 23 characters
+  const xLength = t => t.replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length;
+
+  const captions = (id, caps) => `<h3>Captions</h3><div class="captions">${Object.entries(caps).map(([k, text]) => {
+    const p = PLATFORMS[k] || { name: k, limit: 99999 };
+    const n = p.x ? xLength(text) : [...text].length;
+    return `<div class="cap"><div class="cap-head"><b>${esc(p.name)}</b>
+      <span class="count${n > p.limit ? ' over' : ''}">${n} / ${p.limit}</span>
+      <button type="button" data-copy="${id}-${k}">Copy</button></div>
+      <textarea id="${id}-${k}" readonly>${esc(text)}</textarea></div>`;
+  }).join('')}</div>`;
+
+  const img = (src, label) => `<figure><a href="${src}" download><img src="${src}" alt="${esc(label)}" loading="lazy"
+    onerror="this.closest('figure').outerHTML='<p class=missing>${esc(label)}: not rendered yet</p>'"></a>
+    <figcaption><a href="${src}" download>Download</a> · ${esc(label)}</figcaption></figure>`;
+
+  const sections = [
+    ...SOCIAL.posts.map(p => `<section id="${p.id}"><h2>${esc(p.title)}</h2><p class="id">Image post · ${p.id}</p>
+      <h3>Images</h3><div class="media">${(p.formats || Object.keys(FORMAT_USE)).map(f => img(`out/images/${p.id}-${f}.png`, FORMAT_USE[f])).join('')}</div>
+      ${captions(p.id, p.captions)}</section>`),
+    ...SOCIAL.reels.map(r => `<section id="${r.id}"><h2>${esc(r.title)}</h2><p class="id">Video · ${r.id} · no soundtrack: add music in the app</p>
+      <h3>Videos</h3><div class="media">${(r.formats || ['story']).map(f => `<figure><video src="out/video/${r.id}-${f}.mp4" controls muted playsinline preload="metadata"></video>
+        <figcaption><a href="out/video/${r.id}-${f}.mp4" download>Download</a> · ${esc(FORMAT_USE[f])}</figcaption></figure>`).join('')}</div>
+      ${captions(r.id, r.captions)}</section>`)
+  ];
+  document.getElementById('list').innerHTML = sections.join('');
+  document.getElementById('toc').innerHTML = [...SOCIAL.posts, ...SOCIAL.reels].map(p => `<a href="#${p.id}">${esc(p.title)}</a>`).join('');
+
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const ta = document.getElementById(b.dataset.copy);
+    ta.select();
+    try { await navigator.clipboard.writeText(ta.value); } catch { document.execCommand('copy'); }
+    b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
